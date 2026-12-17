@@ -10,10 +10,27 @@ toTop.hidden = false;
 window.addEventListener('scroll', () => {
   toTop.classList.toggle('show', window.scrollY > 600);
 }, { passive: true });
-toTop.addEventListener('click', () => {
+// Eased scroll driven frame-by-frame: identical on every device, and not dependent on the
+// browser's smooth-scroll implementation. Duration scales with distance; any touch/wheel/key stops it.
+let scrollAnim = 0;
+function glideToTop() {
+  cancelAnimationFrame(scrollAnim);
+  const startY = window.scrollY;
+  if (startY < 2) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-});
+  const dur = reduce ? 250 : Math.min(1100, Math.max(550, startY * 0.35));
+  const t0 = performance.now();
+  const ease = t => 1 - Math.pow(1 - t, 3); // easeOutCubic
+  const stop = () => { cancelAnimationFrame(scrollAnim); cleanup(); };
+  const cleanup = () => ['wheel', 'touchstart', 'keydown'].forEach(ev => window.removeEventListener(ev, stop));
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    window.scrollTo({ top: Math.round(startY * (1 - ease(p))), behavior: 'instant' });
+    if (p < 1) scrollAnim = requestAnimationFrame(step); else cleanup();
+  })(t0);
+}
+toTop.addEventListener('click', glideToTop);
 
 // ---- MOBILE MENU ----
 const menuBtn = document.getElementById('menuBtn');
