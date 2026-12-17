@@ -1,9 +1,3 @@
-// ---- NAV: stronger background once scrolled ----
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
-
 // ---- BACK TO TOP: appears after scrolling past the first screen ----
 const toTop = document.getElementById('toTop');
 toTop.hidden = false;

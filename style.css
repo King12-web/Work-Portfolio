@@ -9,7 +9,7 @@
   --c: #ff6b9a; /* pink */
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -30,20 +30,16 @@ img { max-width: 100%; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
 
 /* NAV */
-/* The sticky element is the header (a direct child of body), so it stays pinned for the whole page.
-   Putting sticky on the nav itself fails because its parent <header> is only as tall as the nav. */
-header { position: sticky; top: 0; z-index: 30; padding-top: 14px; pointer-events: none; }
+header { padding-top: 14px; }
 nav {
-  position: relative; pointer-events: auto;
+  position: relative;
   margin: 0 auto; max-width: 640px;
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 12px 10px 22px;
   background: rgba(16, 16, 25, 0.8);
   backdrop-filter: blur(14px);
   border: 1px solid var(--line); border-radius: 999px;
-  transition: border-color 0.3s, background 0.3s;
 }
-nav.scrolled { background: rgba(16, 16, 25, 0.94); border-color: rgba(255, 255, 255, 0.16); }
 .brand { font-weight: 700; }
 .links { display: flex; gap: 22px; font-size: 14px; color: var(--mute); }
 .links a:hover { color: var(--fg); }
@@ -121,7 +117,22 @@ nav.scrolled { background: rgba(16, 16, 25, 0.94); border-color: rgba(255, 255, 
 .about .row { margin-top: 22px; }
 .avail { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; background: radial-gradient(circle at 80% 90%, rgba(53, 224, 194, 0.18), transparent 55%), var(--card); }
 .avail .row { margin-top: 18px; }
-.globe { flex: 0 0 90px; width: 90px; height: 90px; min-width: 90px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px dashed var(--b); display: grid; place-items: center; font-size: 30px; }
+.globe { position: relative; width: 132px; height: 132px; margin: auto; flex-shrink: 0; display: grid; place-items: center; }
+.globe .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed rgba(53, 224, 194, 0.55); }
+.globe .earth {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%231d6fd1'/%3E%3Cg fill='%2338b36b'%3E%3Cpath d='M18 30c10-10 26-8 34 2 6 8 2 16-6 20-4 8-2 18-10 24-6-6-6-14-10-20-8-6-14-16-8-26z'/%3E%3Cpath d='M70 18c8-6 22-4 28 4 6 4 4 12 12 16 6 8 2 20-6 24-6 10-8 20-16 18-6-10-4-20-10-28-8-6-14-18-8-34z'/%3E%3Cpath d='M130 24c10-8 26-6 34 4 10 4 12 14 4 20-6 4-8 12-16 10-8-2-8-10-16-12-8-6-12-16-6-22z'/%3E%3Cpath d='M150 66c8-4 18-2 22 6-4 8-14 12-24 8-2-6 0-12 2-14z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 124px 62px repeat-x;
+  box-shadow: inset -9px -7px 16px rgba(0, 0, 0, 0.55), inset 4px 4px 10px rgba(255, 255, 255, 0.22), 0 0 22px rgba(53, 224, 194, 0.25);
+  animation: earth-spin 18s linear infinite;
+}
+.globe .orbit { position: absolute; inset: 0; animation: orbit 9s linear infinite; }
+.globe .moon {
+  position: absolute; top: -7px; left: 50%; margin-left: -7px; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #f4f4f8, #a6a6b4 60%, #6b6b7c);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+@keyframes earth-spin { to { background-position-x: -124px; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
 
 /* SECTION HEADS */
 .sec { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; margin: 40px 0 4px; }
@@ -211,7 +222,6 @@ footer { text-align: center; padding: 20px 22px calc(50px + env(safe-area-inset-
   nav { padding-left: 20px; }
   .two { grid-template-columns: 1fr; }
   .p3 .frame { width: 100%; }
-  .avail { flex-direction: row; align-items: center; }
 }
 @media (min-width: 600px) and (max-width: 900px) {
   .stat { grid-column: span 4; }
@@ -220,7 +230,6 @@ footer { text-align: center; padding: 20px 22px calc(50px + env(safe-area-inset-
   .photo img { object-position: 50% 34%; }
 }
 @media (max-width: 520px) {
-  .avail { flex-direction: column; align-items: flex-start; }
   .c { padding: 22px; border-radius: 18px; }
   .stat b { font-size: 40px; }
   .proj h3 { font-size: 26px; }
